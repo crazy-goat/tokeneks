@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed
+- Releases no longer contain darwin binaries, because the release workflow does not use macOS runners any more; on macOS, build from source with `go build` (#106)
+
 ### Fixed
 - Claude session summaries now retain the last nonempty user prompt from string or text-block content, without replacing it with tool results (#53)
 - The session detail page loads the embedded Chart.js asset instead of a CDN, so charts work offline and use the same version as the dashboard (#74)
