@@ -58,7 +58,7 @@ check is `ci-ok`.
 ## Release
 
 Follow [docs/release-workflow.md](docs/release-workflow.md). Pushing a `vX.Y.Z` tag runs
-`.github/workflows/release.yaml`: it builds `tokeneks` for linux and darwin (amd64, arm64)
+`.github/workflows/release.yaml`: it builds `tokeneks` for linux (amd64, arm64)
 with cgo on native runners and publishes a GitHub release with the `CHANGELOG.md` notes
 and `checksums.txt`. The version is not stored in the source tree.
 
