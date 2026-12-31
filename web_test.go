@@ -17,7 +17,15 @@ import (
 	_ "github.com/mattn/go-sqlite3"
 )
 
-func TestValidatePort(t *testing.T) {
+func TestWebPortValidation(t *testing.T) {
+	// Make opening the store fail deterministically: the home path is a file.
+	blockedHome := filepath.Join(t.TempDir(), "file")
+	if err := os.WriteFile(blockedHome, nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("HOME", blockedHome)
+	t.Setenv("USERPROFILE", blockedHome)
+
 	// Every accepted and rejected row of the boundary audit of issue #94, so a
 	// future change to validatePort has to make a deliberate decision.
 	cases := []struct {
@@ -53,17 +61,17 @@ func TestValidatePort(t *testing.T) {
 	const wantMsg = "must be an integer between 1 and 65535"
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			err := validatePort(tc.port)
 			if tc.wantErr {
+				err := runWeb(tc.port, 1)
 				if err == nil {
-					t.Fatalf("validatePort(%q) = nil, want error", tc.port)
+					t.Fatalf("runWeb(%q) = nil, want error", tc.port)
 				}
 				if !strings.Contains(err.Error(), wantMsg) {
-					t.Errorf("validatePort(%q) error = %q, want it to contain %q", tc.port, err, wantMsg)
+					t.Errorf("runWeb(%q) error = %q, want it to contain %q", tc.port, err, wantMsg)
 				}
 				return
 			}
-			if err != nil {
+			if err := validatePort(tc.port); err != nil {
 				t.Errorf("validatePort(%q) = %v, want nil", tc.port, err)
 			}
 		})

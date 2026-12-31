@@ -59,8 +59,8 @@ git push origin vX.Y.Z
 ## 5. GitHub Release
 
 Pushing the tag starts `.github/workflows/release.yaml`. It builds the `tokeneks` binary
-for linux and darwin on amd64 and arm64 (cgo, each on a native runner, because
-`go-sqlite3` needs cgo), creates the GitHub Release with the notes from
+for linux on amd64 and arm64 (cgo, each on a native runner, because
+`go-sqlite3` needs cgo; macOS users build from source), creates the GitHub Release with the notes from
 the matching `CHANGELOG.md` section, and attaches the binaries and a `checksums.txt` file.
 It fails when the section is missing. The workflow reads `CHANGELOG.md` from the tagged
 commit, so the release PR with the `## [X.Y.Z]` section must be **merged before** you
@@ -91,5 +91,5 @@ Make sure the next milestone `vX.Y.(Z+1)` (or the next minor) exists.
 - [ ] CHANGELOG section `[X.Y.Z] - date` written, `[Unreleased]` is empty
 - [ ] Release PR merged
 - [ ] Annotated tag `vX.Y.Z` pushed
-- [ ] GitHub Release exists with the CHANGELOG notes and the four binaries
+- [ ] GitHub Release exists with the CHANGELOG notes and the two binaries (linux amd64 and arm64)
 - [ ] Milestone closed, next milestone exists
